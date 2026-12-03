@@ -26,6 +26,7 @@ _unique_msg_ids = []
 _modules_cache = {}
 _mod_hierarchies = {}
 
+orig_sys_path = list(sys.path)
 try:
     from easybuild.framework.easyconfig.easyconfig import get_toolchain_hierarchy
     from easybuild.tools.options import set_up_configuration
@@ -40,7 +41,11 @@ try:
     _eb_is_available = True
 except ImportError:
     pass
-
+finally:
+    # Restore the original sys-path, in case EasyBuild modified it
+    # Currently, ReFrame doesn't expect the sys-path to change
+    # See https://github.com/reframe-hpc/reframe/issues/3753
+    sys.path[:] = orig_sys_path
 
 def make_red(msg):
     return f'\033[31m{msg}\033[0m'
