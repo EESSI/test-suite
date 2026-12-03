@@ -47,6 +47,7 @@ finally:
     # See https://github.com/reframe-hpc/reframe/issues/3753
     sys.path[:] = orig_sys_path
 
+
 def make_red(msg):
     return f'\033[31m{msg}\033[0m'
 
